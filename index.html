@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFAMTEAM Premium</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;font-family:Poppins}
+body{margin:0;background:#0a0a0a;color:#fff}
+.marquee{background:#000;padding:8px;font-weight:600}
+.container{max-width:1100px;margin:auto;padding:20px}
+.logo{text-align:center}
+.logo h1{font-size:46px;margin:0}
+.flag{display:flex;justify-content:center;gap:10px;margin:10px 0}
+.flag span{width:34px;height:6px;background:#fff;border-radius:6px}
+.card{background:#111;border-radius:16px;padding:20px;margin:20px 0}
+input,select,textarea,button{
+width:100%;padding:10px;margin:6px 0;
+border:none;border-radius:8px
+}
+input,select,textarea{background:#1e1e1e;color:#fff}
+button{background:#fff;color:#000;font-weight:600;cursor:pointer}
+.hidden{display:none}
+.chat-box{height:200px;overflow:auto;background:#000;padding:10px;border-radius:8px}
+.msg{margin-bottom:6px}
+.moon{position:fixed;top:20px;right:20px;font-size:44px}
+.star{position:fixed;top:80px;right:90px;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(4,60px);gap:10px}
+.block{width:60px;height:60px;background:#fff;border-radius:8px;cursor:pointer}
+</style>
+</head>
+
+<body>
+
+<div class="moon">🌙</div>
+<div class="star">⭐</div>
+
+<div class="marquee">
+<marquee>👑 AFAMTEAM • ROBLOX VIRTUAL TEAM • FIND FRIENDS • MABAR • COMMUNITY 👑</marquee>
+</div>
+
+<div class="container">
+
+<div class="logo">
+<h1>👑 AT</h1>
+<p>AFAMTEAM OFFICIAL</p>
+<div class="flag"><span></span><span></span><span></span></div>
+</div>
+
+<!-- FORM -->
+<div class="card" id="form">
+<h3>📝 Pendaftaran Member</h3>
+<input id="user" placeholder="Nama">
+<input id="umur" placeholder="Umur">
+<input id="asal" placeholder="Asal Daerah">
+<select id="role">
+<option>Member</option>
+<option>Player</option>
+<option>Elite</option>
+</select>
+<button onclick="daftar()">Kirim Pendaftaran</button>
+</div>
+
+<!-- WA -->
+<div class="card hidden" id="wa">
+<h3>🎉 Selamat Bergabung</h3>
+<p>Gabung grup WhatsApp resmi AFAMTEAM</p>
+<a href="https://chat.whatsapp.com/GXp8naBALf26BfQLcGmYKE" target="_blank">
+<button>Gabung Grup WhatsApp</button></a>
+</div>
+
+<!-- DASHBOARD -->
+<div class="card hidden" id="dash">
+<h3>🏠 Dashboard AFAMTEAM</h3>
+<p>
+<b>AFAMTEAM</b> adalah <b>Roblox Virtual Team</b> untuk mencari teman,
+mabar bersama, sharing pengalaman, dan membangun komunitas
+yang solid, aman, dan menyenangkan.
+</p>
+<ul>
+<li>🎮 Event & Mabar</li>
+<li>🤝 Cari Teman Baru</li>
+<li>🛡️ Komunitas Aman</li>
+</ul>
+</div>
+
+<!-- GAME 1 -->
+<div class="card hidden" id="game1">
+<h3>🎭 Tebak Siapa Aku</h3>
+<p id="soal"></p>
+<input id="jawab" placeholder="Jawaban kamu">
+<button onclick="cekJawaban()">Jawab</button>
+<p id="infoSoal"></p>
+</div>
+
+<!-- GAME 2 -->
+<div class="card hidden" id="game2">
+<h3>🧩 Block Blast Mini</h3>
+<div class="grid" id="grid"></div>
+<p>Score: <span id="bbScore">0</span></p>
+</div>
+
+<!-- AI -->
+<div class="card hidden" id="ai">
+<h3>🤖 AFAM AI (Smart Offline)</h3>
+<div class="chat-box" id="aiBox"></div>
+<input id="aiInput" placeholder="Tanya apa saja...">
+<button onclick="aiChat()">Kirim</button>
+</div>
+
+<!-- ADMIN -->
+<div class="card">
+<h3>🔐 Mode Admin</h3>
+<input id="pw" placeholder="Password Admin">
+<button onclick="admin()">Masuk</button>
+<p id="adminInfo"></p>
+</div>
+
+</div>
+
+<script>
+/* FLOW */
+function daftar(){
+form.classList.add("hidden");
+wa.classList.remove("hidden");
+dash.classList.remove("hidden");
+game1.classList.remove("hidden");
+game2.classList.remove("hidden");
+ai.classList.remove("hidden");
+}
+
+/* GAME 1 */
+const soalData=[
+{q:"Aku mata uang Roblox",a:"robux"},
+{q:"Aku karakter default Roblox",a:"noob"},
+{q:"Aku komunitas virtual",a:"online"},
+{q:"Aku tempat upload web gratis",a:"github"},
+{q:"Aku adalah sebuah makanan bulat",a:"donat"},
+{q:"Aku admin tertinggi",a:"owner"},
+{q:"Aku grup chat hijau",a:"whatsapp"},
+{q:"Aku tim Roblox virtual",a:"afamteam"},
+{q:"Aku sistem peringkat",a:"role"},
+{q:"Aku game sandbox populer",a:"roblox"}
+];
+soalData.sort(()=>Math.random()-0.5);
+let i=0,skor=0;
+soal.innerText=soalData[i].q;
+
+function cekJawaban(){
+if(jawab.value.toLowerCase()===soalData[i].a){
+skor++;
+infoSoal.innerText="Benar ✅ Skor: "+skor;
+}else{
+infoSoal.innerText="Salah ❌ Jawaban: "+soalData[i].a;
+}
+jawab.value="";
+i++;
+if(i<soalData.length){
+soal.innerText=soalData[i].q;
+}else{
+soal.innerText="Selesai 🎉 Skor akhir: "+skor+"/10";
+}
+}
+
+/* GAME 2 */
+let bbScore=0;
+for(let x=0;x<16;x++){
+let b=document.createElement("div");
+b.className="block";
+b.onclick=()=>{
+bbScore++;
+bbScoreElem=document.getElementById("bbScore");
+bbScoreElem.innerText=bbScore;
+b.style.visibility="hidden";
+};
+grid.appendChild(b);
+}
+
+/* SMART AI */
+function aiChat(){
+let q=aiInput.value.trim().toLowerCase();
+if(!q) return;
+
+let jawab="Aku belum tahu pasti, tapi itu menarik 🤔 aku AI yang hanya bisa menjawab beberapa pertanyaan dan aku tidak bisa seperti chatgpt atau pun ai lainnya karena aku Ai yang tidak online dan tidak memiliki api,walaupun begitu aku bisa bahas seputar roblox dll";
+
+const knowledge=[
+{ k:["halo","hai","hi"], v:"Halo 👋 Aku AFAM AI, siap menemani kamu" },
+{ k:["afam","afamteam"], v:"AFAMTEAM adalah komunitas Roblox virtual untuk cari teman & mabar" },
+{ k:["roblox"], v:"Roblox adalah platform game online dengan dunia buatan user" },
+{ k:["game"], v:"AFAMTEAM sering mabar dan bikin event seru" },
+{ k:["admin"], v:"Admin AFAMTEAM siap membantu member" },
+{ k:["github"], v:"GitHub dipakai buat upload dan hosting website gratis" },
+{ k:["javascript"], v:"JavaScript adalah bahasa utama web interaktif" },
+{ k:["whatsapp"], v:"WhatsApp digunakan untuk komunikasi resmi AFAMTEAM" },
+{ k:["siapa kamu","kamu siapa"], v:"Aku AFAM AI 🤖 asisten virtual komunitas" },
+{ k:["terima kasih","makasih"], v:"Sama-sama 🤝 Senang bisa bantu" },
+{ k:["help","bantuan"], v:"Kamu bisa tanya apa saja, aku akan coba jawab,Aku tidak bisa seperti ai lain" }
+];
+
+for(let i of knowledge){
+for(let key of i.k){
+if(q.includes(key)){ jawab=i.v; break; }
+}
+}
+
+if(q.endsWith("?")) jawab+="";
+
+aiBox.innerHTML+=`
+<div class="msg"><b>Kamu:</b> ${aiInput.value}</div>
+<div class="msg"><b>AI:</b> ${jawab}</div>`;
+aiInput.value="";
+aiBox.scrollTop=aiBox.scrollHeight;
+}
+
+/* ADMIN */
+function admin(){
+if(pw.value==="mintol"){
+adminInfo.innerText="Admin aktif ✅";
+}else{
+adminInfo.innerText="Password salah ❌";
+}
+}
+</script>
+
+</body>
+</html>
